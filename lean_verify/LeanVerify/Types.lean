@@ -1,12 +1,9 @@
+-- Grounded in conway-automaton-core (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def conway_automaton_coreUnitCostWei : Nat := 100000
+def conway_automaton_coreMaxCap : Nat := 10000
+def conway_automaton_coreDecimals : Nat := 18
+inductive ConwayAutomatonCoreErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
